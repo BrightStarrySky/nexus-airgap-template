@@ -1,0 +1,31 @@
+{
+  "fetch": {
+    "lockfilePath": "./workspace/pnpm-lock.yaml",
+    "outputDir": "airgap/packages",
+    "concurrency": 16,
+    "registryUrl": "https://registry.npmmirror.com/",
+    "registryStatePath": null,
+    "skipOptional": false,
+    "excludeScopes": [],
+    "excludePackages": [],
+    "scopeRegistries": {},
+    "debug": false
+  },
+  "publish": {
+    "packagesDir": "airgap/packages",
+    "registryUrl": "http://your-nexus-host:8081/repository/npm-hosted/",
+    "concurrency": 8,
+    "timeout": 300,
+    "skipExisting": true,
+    "dryRun": false,
+    "publishReportPath": "airgap/published.json",
+    "debug": false
+  },
+  "registryState": {
+    "registryUrl": "http://your-nexus-host:8081/repository/npm-hosted/",
+    "outputPath": "airgap/nexus-state.json",
+    "scope": null,
+    "concurrency": 10,
+    "debug": false
+  }
+}

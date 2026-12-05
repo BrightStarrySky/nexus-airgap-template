@@ -1,0 +1,29 @@
+# ============================================================================
+# Nexus npm 仓库认证模板（私有信息占位，不要把真实凭据提交入库）
+#
+# 使用方式：
+#   1. 复制本文件为项目根目录 .npmrc：  cp .npmrc.template .npmrc
+#   2. 把下面 __PLACEHOLDER__ 替换为真实值；host key 必须与 config 里的
+#      publish.registryUrl / registryState.registryUrl 的 host + path 完全一致
+#      （含端口、路径），末尾不带斜杠。
+#   3. .npmrc 已在 .gitignore 中忽略，不会随仓库提交。
+#
+# 鉴权回退优先级：项目 .npmrc -> userconfig -> ~/.npmrc -> 环境变量 npm_config_*。
+# 工具不读本文件的 registry= / @scope:registry= 来选下载源；下载源只由
+# config 的 fetch.registryUrl 或命令行 -r 决定。
+# ============================================================================
+
+# 目标 hosted 仓库地址（Group 组仓库不能作为推送地址）
+registry=http://your-nexus-host:8081/repository/npm-hosted/
+
+# ---- 方式一：Bearer Token（推荐；Nexus 用户生成的 npm token / 密码均可）----
+//your-nexus-host:8081/repository/npm-hosted/:_authToken=__NEXUS_TOKEN__
+
+# ---- 方式二：Basic 认证（二选一，与方式一不要同时启用）----
+# _auth 值 = base64(用户名:密码)
+# 生成：echo -n "用户名:密码" | base64
+# //your-nexus-host:8081/repository/npm-hosted/:_auth=__BASE64_USER_PASS__
+
+# ---- 方式三：username + _password（_password 为 base64 后的密码）----
+# //your-nexus-host:8081/repository/npm-hosted/:username=__NEXUS_USERNAME__
+# //your-nexus-host:8081/repository/npm-hosted/:_password=__BASE64_PASSWORD__

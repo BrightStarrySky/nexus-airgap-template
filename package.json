@@ -1,0 +1,33 @@
+{
+  "name": "nexus-airgap-template",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Template for syncing pnpm dependencies to a private Nexus npm registry using pnpm-airgap-next.",
+  "scripts": {
+    "airgap:state": "pnpm-airgap-next registry-state export -c airgap/airgap.config.json -o airgap/nexus-state.json",
+    "airgap:list": "pnpm-airgap-next registry-state export -c airgap/airgap.config.json -o airgap/nexus-state.json",
+    "airgap:init": "pnpm-airgap-next fetch -c airgap/airgap.config.json -l ./workspace/pnpm-lock.yaml -o airgap/packages && pnpm-airgap-next publish -c airgap/airgap.config.json -p airgap/packages --publish-report airgap/published.json",
+    "airgap:incr": "pnpm-airgap-next fetch -c airgap/airgap.config.json -l ./workspace/pnpm-lock.yaml -o airgap/packages && pnpm-airgap-next publish -c airgap/airgap.config.json -p airgap/packages --publish-report airgap/published.json",
+    "airgap:incr-snapshot": "pnpm-airgap-next fetch -c airgap/airgap.config.json -l ./workspace/pnpm-lock.yaml -o airgap/packages --registry-state airgap/nexus-state.json && pnpm-airgap-next publish -c airgap/airgap.config.json -p airgap/packages --publish-report airgap/published.json",
+    "airgap:full": "pnpm-airgap-next fetch -c airgap/airgap.config.json -l ./workspace/pnpm-lock.yaml -o airgap/packages && pnpm-airgap-next publish -c airgap/airgap.config.json -p airgap/packages --no-skip-existing --publish-report airgap/published.json",
+    "airgap:download": "pnpm-airgap-next fetch -c airgap/airgap.config.json -l ./workspace/pnpm-lock.yaml -o airgap/packages",
+    "airgap:publish": "pnpm-airgap-next publish -c airgap/airgap.config.json -p airgap/packages --publish-report airgap/published.json",
+    "airgap:dryrun": "pnpm-airgap-next publish -c airgap/airgap.config.json -p airgap/packages --dry-run --publish-report airgap/dryrun-report.json"
+  },
+  "devDependencies": {
+    "pnpm-airgap-next": "^2.6.0"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "author": "brightstarry",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/BrightStarrySky/nexus-airgap-template.git"
+  },
+  "homepage": "https://github.com/BrightStarrySky/nexus-airgap-template#readme",
+  "bugs": {
+    "url": "https://github.com/BrightStarrySky/nexus-airgap-template/issues"
+  }
+}

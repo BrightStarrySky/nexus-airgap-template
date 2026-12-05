@@ -1,0 +1,8 @@
+# 占位说明：把业务项目的 pnpm-lock.yaml 放到本目录，命名为 pnpm-lock.yaml。
+#
+#   cp /你的业务项目/pnpm-lock.yaml ./workspace/pnpm-lock.yaml
+#
+# 要求：
+#   - 优先用 `pnpm install --lockfile-only` 刷新出最新锁文件再搬运；
+#   - 支持 pnpm 11 / 12 的多文档 lockfile（多段文档会被合并解析、按 name@version 去重）；
+#   - 本 .example 文件仅作占位，真实 lockfile 不要提交到模板仓库。

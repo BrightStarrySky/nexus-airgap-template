@@ -1,0 +1,12 @@
+# 依赖与产物不入库
+node_modules/
+airgap/packages/
+airgap/nexus-state.json
+airgap/published.json
+airgap/dryrun-report.json
+airgap/packages/**/metadata.json
+airgap/packages/**/bundle-info.json
+airgap/packages/**/publish-report.json
+
+# 含私有凭据的本地配置（.npmrc.template 为模板，可入库）
+.npmrc
