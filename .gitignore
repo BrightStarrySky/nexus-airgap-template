@@ -10,3 +10,4 @@ airgap/packages/**/publish-report.json
 
 # 含私有凭据的本地配置（.npmrc.template 为模板，可入库）
 .npmrc
+.rivet/*

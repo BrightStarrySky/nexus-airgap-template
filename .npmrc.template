@@ -16,6 +16,12 @@
 # 目标 hosted 仓库地址（Group 组仓库不能作为推送地址）
 registry=http://your-nexus-host:8081/repository/npm-hosted/
 
+# 获取配置文件路径
+```bash
+npm config get userconfig
+```
+# 打开.npmrc 文件查看配置
+
 # ---- 方式一：Bearer Token（推荐；Nexus 用户生成的 npm token / 密码均可）----
 //your-nexus-host:8081/repository/npm-hosted/:_authToken=__NEXUS_TOKEN__
 
