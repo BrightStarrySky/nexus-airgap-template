@@ -22,7 +22,7 @@ nexus-airgap-template/
 
 ## 前置要求
 
-- Node.js `>= 18.0.0`
+- Node.js `>= 24.15.0`
 - 可访问的内网 Nexus npm **hosted** 仓库（Group 组仓库不能作为推送地址）
 - 公网可访问的 npm 镜像（下载源）
 
@@ -44,13 +44,13 @@ pnpm install
 
 按下表把模板中的占位值替换为真实环境值：
 
-| 占位位置 | 占位符 / 默认值 | 说明 |
-| --- | --- | --- |
-| `airgap/airgap.config.json` → `publish.registryUrl` | `http://your-nexus-host:8081/repository/npm-hosted/` | 内网 Nexus hosted 推送地址 |
-| `airgap/airgap.config.json` → `registryState.registryUrl` | 同上 | 导出清单的目标仓库地址 |
-| `airgap/airgap.config.json` → `fetch.registryUrl` | `https://registry.npmmirror.com/` | 公网下载镜像源 |
-| `.npmrc.template` → `_authToken` | `__NEXUS_TOKEN__` | Nexus npm token / 密码 |
-| `.npmrc.template` → host key | `your-nexus-host:8081` | 必须与 registry URL 的 host + path 完全一致 |
+| 占位位置                                                  | 占位符 / 默认值                                      | 说明                                        |
+| --------------------------------------------------------- | ---------------------------------------------------- | ------------------------------------------- |
+| `airgap/airgap.config.json` → `publish.registryUrl`       | `http://your-nexus-host:8081/repository/npm-hosted/` | 内网 Nexus hosted 推送地址                  |
+| `airgap/airgap.config.json` → `registryState.registryUrl` | 同上                                                 | 导出清单的目标仓库地址                      |
+| `airgap/airgap.config.json` → `fetch.registryUrl`         | `https://registry.npmmirror.com/`                    | 公网下载镜像源                              |
+| `.npmrc.template` → `_authToken`                          | `__NEXUS_TOKEN__`                                    | Nexus npm token / 密码                      |
+| `.npmrc.template` → host key                              | `your-nexus-host:8081`                               | 必须与 registry URL 的 host + path 完全一致 |
 
 ```bash
 cp .npmrc.template .npmrc
@@ -147,13 +147,13 @@ pnpm airgap:dryrun
 
 ## 产物与报告
 
-| 文件 | 说明 |
-| --- | --- |
-| `airgap/packages/*.tgz` | 下载的离线依赖包 |
-| `airgap/nexus-state.json` | 私服现有版本快照（`state` 导出） |
-| `airgap/published.json` | 本轮成功上传包清单（`--publish-report` 输出） |
-| `airgap/dryrun-report.json` | dry-run 预览清单 |
-| `airgap/packages/publish-report.json` | 内置发布汇总 + 失败明细（HTTP 错误） |
+| 文件                                  | 说明                                          |
+| ------------------------------------- | --------------------------------------------- |
+| `airgap/packages/*.tgz`               | 下载的离线依赖包                              |
+| `airgap/nexus-state.json`             | 私服现有版本快照（`state` 导出）              |
+| `airgap/published.json`               | 本轮成功上传包清单（`--publish-report` 输出） |
+| `airgap/dryrun-report.json`           | dry-run 预览清单                              |
+| `airgap/packages/publish-report.json` | 内置发布汇总 + 失败明细（HTTP 错误）          |
 
 成功清单结构：
 
@@ -163,9 +163,7 @@ pnpm airgap:dryrun
   "registry": "http://your-nexus-host:8081/repository/npm-hosted/",
   "dryRun": false,
   "publishedCount": 2,
-  "packages": [
-    { "name": "lodash", "version": "4.17.21" }
-  ]
+  "packages": [{ "name": "lodash", "version": "4.17.21" }]
 }
 ```
 
@@ -182,9 +180,9 @@ pnpm airgap:dryrun
     "excludePackages": ["some-private-tool"],
     // scope -> registry 分流：命中包走对应私有源解析 tarball 与鉴权
     "scopeRegistries": {
-      "@your-scope": "http://your-nexus-host:8081/repository/npm-hosted/"
-    }
-  }
+      "@your-scope": "http://your-nexus-host:8081/repository/npm-hosted/",
+    },
+  },
 }
 ```
 

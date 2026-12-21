@@ -4,10 +4,11 @@
   "private": true,
   "description": "Template for syncing pnpm dependencies to a private Nexus npm registry using pnpm-airgap-next.",
   "scripts": {
+    "clean:packages": "rimraf airgap/packages airgap/nexus-state.json airgap/published.json",
     "airgap:state": "pnpm-airgap-next registry-state export -c airgap/airgap.config.json -o airgap/nexus-state.json",
     "airgap:list": "pnpm-airgap-next registry-state export -c airgap/airgap.config.json -o airgap/nexus-state.json",
     "airgap:init": "pnpm-airgap-next fetch -c airgap/airgap.config.json -l ./workspace/pnpm-lock.yaml -o airgap/packages && pnpm-airgap-next publish -c airgap/airgap.config.json -p airgap/packages --publish-report airgap/published.json",
-    "airgap:incr": "pnpm-airgap-next fetch -c airgap/airgap.config.json -l ./workspace/pnpm-lock.yaml -o airgap/packages && pnpm-airgap-next publish -c airgap/airgap.config.json -p airgap/packages --publish-report airgap/published.json",
+    "airgap:incr": "pnpm run clean:packages && pnpm-airgap-next fetch -c airgap/airgap.config.json -l ./workspace/pnpm-lock.yaml -o airgap/packages && pnpm-airgap-next publish -c airgap/airgap.config.json -p airgap/packages --publish-report airgap/published.json",
     "airgap:incr-snapshot": "pnpm-airgap-next fetch -c airgap/airgap.config.json -l ./workspace/pnpm-lock.yaml -o airgap/packages --registry-state airgap/nexus-state.json && pnpm-airgap-next publish -c airgap/airgap.config.json -p airgap/packages --publish-report airgap/published.json",
     "airgap:full": "pnpm-airgap-next fetch -c airgap/airgap.config.json -l ./workspace/pnpm-lock.yaml -o airgap/packages && pnpm-airgap-next publish -c airgap/airgap.config.json -p airgap/packages --no-skip-existing --publish-report airgap/published.json",
     "airgap:download": "pnpm-airgap-next fetch -c airgap/airgap.config.json -l ./workspace/pnpm-lock.yaml -o airgap/packages",
@@ -15,7 +16,8 @@
     "airgap:dryrun": "pnpm-airgap-next publish -c airgap/airgap.config.json -p airgap/packages --dry-run --publish-report airgap/dryrun-report.json"
   },
   "devDependencies": {
-    "pnpm-airgap-next": "^2.6.8"
+    "pnpm-airgap-next": "^2.6.8",
+    "rimraf": "^6.1.5"
   },
   "engines": {
     "node": ">=24.15.0"
